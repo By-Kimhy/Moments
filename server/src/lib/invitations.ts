@@ -5,6 +5,7 @@ import { photoWallOpen } from "./photo-wall.js";
 import { featuresOf } from "./plans.js";
 import { z } from "zod";
 import type { Photo, ScheduleItem } from "./events.js";
+import { invitationDetails } from "./invitation-details.js";
 
 export type TemplateConfig = {
   background: string;
@@ -45,6 +46,7 @@ export const publicEventView = (e: Event & { template: Template | null; organiza
   venueEn: e.venueEn,
   mapUrl: e.mapUrl,
   schedule: e.schedule as ScheduleItem[],
+  invitation: invitationDetails(e.invitation),
   photos: e.photos as Photo[],
   khqrImageKey: e.khqrImageKey,
   khqrAccountName: e.khqrAccountName,

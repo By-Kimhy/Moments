@@ -6,6 +6,7 @@ import { prisma } from "../db.js";
 import { HttpError, parse } from "../errors.js";
 import { audit } from "../lib/audit.js";
 import { deskView, hostView, uniqueHelperCode } from "../lib/events.js";
+import { invitationDetailsSchema } from "../lib/invitation-details.js";
 import { publicEventView } from "../lib/invitations.js";
 import { normalizePhone } from "../lib/phone.js";
 import { checkTemplateAllowed } from "../lib/plan-limits.js";
@@ -28,6 +29,9 @@ const scheduleItem = z.object({
   time: z.string().trim().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use a time like 07:30."),
   titleKm: z.string().trim().min(1, "Describe this part of the day.").max(120),
   titleEn: optionalText(120),
+  // Weddings often run over two days: the day this part belongs to, as a heading.
+  dayKm: optionalText(80),
+  dayEn: optionalText(80),
 });
 
 const eventFields = {
@@ -47,7 +51,8 @@ const eventFields = {
     .nullish()
     .transform((v) => v || null)
     .refine((v) => v === null || /^https:\/\//.test(v), "Paste a link that starts with https://"),
-  schedule: z.array(scheduleItem).max(20).default([]),
+  schedule: z.array(scheduleItem).max(30).default([]),
+  invitation: invitationDetailsSchema.optional(),
   khqrAccountName: optionalText(120),
   // Ticketed events: the public page /e/<slug> and a description.
   type: z.enum(["WEDDING", "TICKETED"]).optional(),

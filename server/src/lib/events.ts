@@ -1,9 +1,10 @@
 import type { Event, Prisma } from "@prisma/client";
 import { prisma } from "../db.js";
 import { randomDigits } from "./codes.js";
+import { invitationDetails } from "./invitation-details.js";
 import { effectivePlan, featuresOf } from "./plans.js";
 
-export type ScheduleItem = { time: string; titleKm: string; titleEn: string | null };
+export type ScheduleItem = { time: string; titleKm: string; titleEn: string | null; dayKm?: string | null; dayEn?: string | null };
 export type Photo = { key: string };
 
 /** A 6-digit helper code no other event is using. */
@@ -31,6 +32,7 @@ export const hostView = (e: Event) => ({
   venueEn: e.venueEn,
   mapUrl: e.mapUrl,
   schedule: e.schedule as ScheduleItem[],
+  invitation: invitationDetails(e.invitation),
   photos: e.photos as Photo[],
   khqrImageKey: e.khqrImageKey,
   khqrAccountName: e.khqrAccountName,

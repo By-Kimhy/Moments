@@ -112,7 +112,8 @@ model Event {
   venueKm         String?     @db.VarChar(300)
   venueEn         String?     @db.VarChar(300)
   mapUrl          String?     @db.VarChar(500)
-  schedule        Json        @default("[]") // [{ time, titleKm, titleEn }]
+  schedule        Json        @default("[]") // [{ time, titleKm, titleEn, dayKm?, dayEn? }]
+  invitation      Json        @default("{}") // parents, the couple, story, texts, contacts: lib/invitation-details.ts
   photos          Json        @default("[]") // [{ key }] storage keys, in display order
   khqrImageKey    String?     @db.VarChar(300)
   khqrAccountName String?     @db.VarChar(120)

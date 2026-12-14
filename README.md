@@ -663,7 +663,7 @@ Each test signs in with fresh random phone numbers, so tests don't disturb other
 
 `npm run e2e` runs browser tests of the main journeys on a phone-sized screen (Playwright, in
 `e2e/`): signing in, a guest replying and being checked in with a gift at the desk, buying
-concert tickets, the vendor directory and an enquiry, upgrading a plan, and a guest's wish. They need the
+concert tickets, the vendor directory and an enquiry, upgrading a plan, a guest's wish, and every invitation template on a small phone (no errors, nothing off-screen, names, ornament and reply form shown). They need the
 seeded database and the built app running without a Telegram bot, so the login page offers
 its test form:
 

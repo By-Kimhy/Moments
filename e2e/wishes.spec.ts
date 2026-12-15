@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { newPage, randomPhone, signIn, weddingWithGuest } from "./helpers";
+import { newPage, openInvitation, randomPhone, signIn, weddingWithGuest } from "./helpers";
 
 test("a guest writes a wish and the host sees it in the wish book", async ({ page, browser }) => {
   await signIn(page, randomPhone(), "Wish Host");
@@ -7,6 +7,7 @@ test("a guest writes a wish and the host sees it in the wish book", async ({ pag
 
   const guest = await newPage(browser);
   await guest.goto(`/i/${token}`);
+  await openInvitation(guest);
   const form = guest.locator("[data-testid=wish-form]");
   await form.locator("textarea").fill("សូមឱ្យគូស្វាមីភរិយាមានសុភមង្គលជារៀងរហូត");
   await form.locator("button").click();

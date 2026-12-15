@@ -28,3 +28,10 @@ export async function weddingWithGuest(page: Page, guestName: string) {
   const guest = (await (await page.request.post(`/api/events/${event.id}/guests`, { data: { name: guestName, side: "BRIDE", invitedCount: 2 } })).json()).guest;
   return { eventId: event.id as string, helperCode: event.helperCode as string, token: guest.inviteToken as string };
 }
+
+/** Guests first see the closed invitation (the envelope): tap to open it, as a guest does. */
+export async function openInvitation(page: Page) {
+  const open = page.getByRole("button", { name: /បើកលិខិតអញ្ជើញ|Open invitation/ });
+  await open.click();
+  await expect(open).toHaveCount(0);
+}

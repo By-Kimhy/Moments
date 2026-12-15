@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { newPage, randomPhone, signIn, weddingWithGuest } from "./helpers";
+import { newPage, openInvitation, randomPhone, signIn, weddingWithGuest } from "./helpers";
 
 test("a guest replies, a helper checks them in and records a gift, the host sees it", async ({ page, browser }) => {
   await signIn(page, randomPhone(), "Wedding Host");
@@ -8,6 +8,7 @@ test("a guest replies, a helper checks them in and records a gift, the host sees
   // The guest opens their invitation and says they are coming.
   const guest = await newPage(browser);
   await guest.goto(`/i/${token}`);
+  await openInvitation(guest);
   await expect(guest.getByText("ស៊ុន សុភា").first()).toBeVisible();
   await guest.click("button:has-text('ខ្ញុំនឹងមក')");
   await guest.click("button:has-text('ផ្ញើការឆ្លើយតប')");
